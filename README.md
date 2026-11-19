@@ -54,7 +54,6 @@ Tautan laporan dipasang pada atribut `src` elemen iframe.
 
 1. Jalankan ulang alur ETL dan muat hasilnya ke SQL Server.
 2. Di Power BI Desktop, klik **Refresh** lalu **Publish** dan pilih **Replace**.
-3. Ubah `TANGGAL_PEMBARUAN` pada `index.html`, lalu commit. Vercel menayangkan ulang secara otomatis.
 
 ## Teknologi
 
@@ -65,6 +64,6 @@ Python (Pandas, NumPy) · Microsoft SQL Server 2022 Express · Microsoft Power B
 **Javier Elian Putra Karjadi** (825220131)
 Program Studi Sistem Informasi, Fakultas Teknologi Informasi, Universitas Tarumanagara
 
-Dibuat sebagai bagian dari skripsi *Perancangan Dashboard Pemantauan Keamanan Informasi Berbasis Power BI untuk Hasil Deteksi Serangan Jaringan dan Malware PDF*.
+Dibuat sebagai bagian dari skripsi *Perancangan Dashboard Hasil Deteksi Serangan Jaringan dan Malware PDF*.
 
 > Data yang ditampilkan adalah hasil deteksi pada himpunan data penelitian, bukan data operasional organisasi mana pun.

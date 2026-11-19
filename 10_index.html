@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Pemantauan Keamanan Informasi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231F4E79' d='M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #F3F5F7;
+      --surface: #FFFFFF;
+      --border: #DFE3E8;
+      --border-strong: #C9CFD6;
+      --text: #1F2933;
+      --text-2: #52606D;
+      --text-3: #7B8794;
+      --primary: #1F4E79;
+      --primary-soft: #E8EEF5;
+      --sidebar-w: 248px;
+      --topbar-h: 64px;
+      --font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { font: 14px/1.5 var(--font); color: var(--text); background: var(--bg); }
+    button { font: inherit; color: inherit; }
+    svg { flex: none; }
+
+    /* ---------- Kerangka ---------- */
+    .app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+      position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
+      background: var(--surface); border-right: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; height: var(--topbar-h); padding: 0 20px; border-bottom: 1px solid var(--border); }
+    .brand-logo { width: 32px; height: 32px; border-radius: 6px; background: var(--primary); display: grid; place-items: center; }
+    .brand-logo svg { width: 18px; height: 18px; }
+    .brand b { display: block; font-size: 14px; font-weight: 600; line-height: 1.2; }
+    .brand small { display: block; font-size: 12px; color: var(--text-3); line-height: 1.2; }
+
+    .nav { padding: 16px 12px; overflow-y: auto; flex: 1; }
+    .nav-label { padding: 0 10px; margin: 0 0 6px; font-size: 11px; font-weight: 600; color: var(--text-3); letter-spacing: .4px; text-transform: uppercase; }
+    .nav-group + .nav-group { margin-top: 20px; }
+    .nav-item {
+      width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-bottom: 2px;
+      border: 0; border-radius: 6px; background: none; cursor: pointer; text-align: left; color: var(--text-2);
+    }
+    .nav-item svg { width: 18px; height: 18px; color: var(--text-3); }
+    .nav-item:hover { background: var(--bg); color: var(--text); }
+    .nav-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+    .nav-item.active svg { color: var(--primary); }
+
+    .side-info { margin: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; color: var(--text-2); }
+    .side-info dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }
+    .side-info dt { color: var(--text-3); }
+    .side-info dd { margin: 0; text-align: right; color: var(--text); }
+
+    /* ---------- Area utama ---------- */
+    .main { min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      height: var(--topbar-h); display: flex; align-items: center; gap: 12px; padding: 0 24px;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 5;
+    }
+    .btn.menu-btn { display: none; }
+    .crumbs { font-size: 12px; color: var(--text-3); }
+    .crumbs span { color: var(--text-2); }
+    .page-title { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.25; }
+    .top-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
+      border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); cursor: pointer; font-size: 13px;
+    }
+    .btn:hover { background: var(--bg); }
+    .btn svg { width: 16px; height: 16px; color: var(--text-2); }
+    .btn.icon { width: 34px; padding: 0; justify-content: center; }
+
+    .content { padding: 20px 24px 24px; flex: 1; }
+
+    /* ---------- Panel dashboard ---------- */
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+    .panel-head { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-2); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); }
+    .badge i { width: 8px; height: 8px; border-radius: 50%; background: #9AA5B1; }
+    .badge.ok i { background: #2E8B57; }
+    .badge.warn i { background: #E59A45; }
+    .panel-head .meta { margin-left: auto; font-size: 12px; color: var(--text-3); }
+
+    /* Ukuran laporan dihitung oleh skrip (lihat aturUkuran) agar laporan 16:9 mengisi penuh kotak */
+    .report { position: relative; margin: 0 auto; overflow: hidden; background: #EEF1F4; width: 100%; height: 300px; }
+    .report iframe { position: absolute; top: 0; left: 0; width: 100%; border: 0; background: #EEF1F4; }
+    .report .state {
+      position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 24px;
+      background: var(--surface); border: 1px dashed var(--border-strong); border-radius: 6px; color: var(--text-2);
+    }
+    .report.no-url .state { display: grid; }
+    .report.no-url iframe { display: none; }
+    .state b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+    .state code { font-size: 12px; background: var(--bg); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; }
+
+    .frame-full:fullscreen { background: #EEF1F4; display: grid; place-items: center; padding: 0; }
+
+    /* ---------- Panduan ---------- */
+    .guide { display: none; max-width: 860px; }
+    .guide.show { display: block; }
+    .dash.hide { display: none; }
+    .guide .panel { padding: 20px 24px; }
+    .guide h2 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+    .guide p.sub { margin: 0 0 16px; color: var(--text-2); }
+    .guide table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .guide th, .guide td { text-align: left; vertical-align: top; padding: 10px 12px; border-top: 1px solid var(--border); }
+    .guide th { width: 190px; font-weight: 600; color: var(--text); }
+    .guide td { color: var(--text-2); }
+    .guide .panel + .panel { margin-top: 16px; }
+
+    footer { padding: 0 24px 20px; font-size: 12px; color: var(--text-3); }
+
+    /* ---------- Layar kecil ---------- */
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { position: fixed; z-index: 20; left: 0; width: var(--sidebar-w); transform: translateX(-100%); transition: transform .2s; box-shadow: 0 0 0 100vmax rgba(0,0,0,0); }
+      .sidebar.open { transform: none; box-shadow: 0 0 0 100vmax rgba(15, 23, 32, .35); }
+      .btn.menu-btn { display: inline-flex; }
+      .topbar { padding: 0 12px; }
+      .content { padding: 12px; }
+      .crumbs, .btn .lbl, .panel-head .meta { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg>
+      </span>
+      <span><b>Pemantauan Keamanan</b>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-group">
+        <p class="nav-label">Dashboard</p>
+        <button class="nav-item active" data-page="0" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Ringkasan
+        </button>
+        <button class="nav-item" data-page="1" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01"/></svg>
+          Keamanan Jaringan
+        </button>
+        <button class="nav-item" data-page="2" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+          Keamanan Berkas PDF
+        </button>
+        <button class="nav-item" data-page="3" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+          Performa Model
+        </button>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label">Lainnya</p>
+        <button class="nav-item" data-view="panduan" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg>
+          Panduan penggunaan
+        </button>
+      </div>
+    </nav>
+
+    <div class="side-info">
+      <dl>
+        <dt>Sumber</dt><dd>Data mart SQL Server</dd>
+        <dt>Mode</dt><dd>Import</dd>
+        <dt>Diperbarui</dt><dd id="tglPembaruan">-</dd>
+      </dl>
+    </div>
+  </aside>
+
+  <!-- ===================== AREA UTAMA ===================== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn icon menu-btn" id="menuBtn" type="button" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div>
+        <div class="crumbs" id="crumbs">Dashboard / <span>Ringkasan</span></div>
+        <h1 class="page-title" id="pageTitle">Ringkasan</h1>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="btnReload" type="button" title="Muat ulang dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+          <span class="lbl">Muat ulang</span>
+        </button>
+        <button class="btn" id="btnFull" type="button" title="Layar penuh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <span class="lbl">Layar penuh</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Tampilan dashboard -->
+      <section class="dash" id="dash">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="badge" id="badge"><i></i><span id="badgeText">Memuat…</span></span>
+            <span class="meta">Power BI Service · Publish to web</span>
+          </div>
+          <div class="report-box frame-full" id="frameFull">
+            <div class="report" id="report">
+              <!--
+                SATU-SATUNYA YANG WAJIB DIGANTI:
+                isi src dengan tautan dari Power BI Service
+                (File > Embed report > Publish to web (public) > salin tautannya, bukan kode HTML-nya).
+              -->
+              <iframe id="dashboard"
+                      title="Dashboard Pemantauan Keamanan Informasi"
+                      src="https://app.powerbi.com/view?r=eyJrIjoiM2U4YmE5NWYtYWY3My00ODZjLWJiMzQtMTk2ZGVhZDg5OTBlIiwidCI6ImQzOTk1MmMzLTYzYzItNGY4NC04YzlkLTEzZWU2MGUyMDQ0YSJ9"
+                      allowfullscreen="true"></iframe>
+              <div class="state">
+                <div>
+                  <b>Tautan dashboard belum dipasang</b>
+                  Ganti <code>TEMPEL_TAUTAN_PUBLISH_TO_WEB_DI_SINI</code> di berkas ini<br>
+                  dengan tautan <i>Publish to web</i> dari Power BI Service.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tampilan panduan -->
+      <section class="guide" id="guide">
+        <div class="panel">
+          <h2>Panduan penggunaan</h2>
+          <p class="sub">Dashboard menampilkan hasil deteksi serangan jaringan (LOIC dan Slowloris) dan malware pada berkas PDF.</p>
+          <table>
+            <tr><th>Ringkasan</th><td>Total kejadian, jumlah kejadian berbahaya dan wajar, komposisi kelas ancaman, serta tren kejadian menurut waktu.</td></tr>
+            <tr><th>Keamanan Jaringan</th><td>Kejadian LOIC, Slowloris, dan lalu lintas wajar, tren per jam, serta rincian tiap kejadian.</td></tr>
+            <tr><th>Keamanan Berkas PDF</th><td>Jumlah berkas yang dianalisis, berkas wajar dan berbahaya, serta sebaran nilai keyakinan.</td></tr>
+            <tr><th>Performa Model</th><td>Accuracy, precision, recall, F1-score, matriks konfusi, kurva pembelajaran, bobot fitur, dan perbandingan fitur asli dengan PCA.</td></tr>
+          </table>
+        </div>
+        <div class="panel">
+          <h2>Cara memakai</h2>
+          <table>
+            <tr><th>Memfilter data</th><td>Gunakan <i>slicer</i> di kanan atas tiap halaman. Klik batang, irisan, atau baris tabel untuk memfilter visual lain; klik sekali lagi untuk membatalkan.</td></tr>
+            <tr><th>Pindah halaman</th><td>Pilih halaman pada menu di sisi kiri.</td></tr>
+            <tr><th>Memperbesar</th><td>Tombol <b>Layar penuh</b> menampilkan dashboard di seluruh layar. Tekan Esc untuk kembali.</td></tr>
+            <tr><th>Pembaruan data</th><td>Data dimuat dalam mode <i>Import</i>. Angka berubah setelah laporan disegarkan dan dipublikasikan ulang.</td></tr>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>Javier Elian Putra Karjadi · 825220131 · Sistem Informasi, Fakultas Teknologi Informasi, Universitas Tarumanagara</footer>
+  </div>
+</div>
+
+<script>
+  /* ===================== PENGATURAN =====================
+     KODE_HALAMAN : kode tiap halaman laporan, agar menu kiri bisa membuka halaman tertentu.
+                    Kode terlihat di alamat browser saat halaman dibuka di app.powerbi.com,
+                    contoh: https://app.powerbi.com/groups/me/reports/.../ReportSection1a2b3c4d
+                    -> salin bagian "ReportSection1a2b3c4d".
+                    Bila dibiarkan kosong, pindah halaman tetap bisa lewat tab di bawah dashboard.
+     TANGGAL_PEMBARUAN : tanggal terakhir data disegarkan, ditampilkan di sisi kiri bawah. */
+  var KODE_HALAMAN = ["2b3179b06395798a11cd", "fef3fe842070b039d8c0", "4c89e241c25093b3b9d5", "59b7228c740c08ed5089"];
+  var TANGGAL_PEMBARUAN = "19 November 2026";
+
+  /* TINGGI_BILAH_PBI : tinggi bilah bawaan Power BI di bawah laporan (zoom + "1 of 4"), dalam piksel.
+                        Bila keempat KODE_HALAMAN sudah diisi, bilah ini disembunyikan dan
+                        perpindahan halaman sepenuhnya lewat menu kiri. Bila masih tampak
+                        sisa bilah, besarkan angkanya; bila bagian bawah laporan terpotong, kecilkan. */
+  var TINGGI_BILAH_PBI = 76;
+  /* ====================================================== */
+
+  var NAMA = ["Ringkasan", "Keamanan Jaringan", "Keamanan Berkas PDF", "Performa Model"];
+  var iframe = document.getElementById("dashboard");
+  var report = document.getElementById("report");
+  var badge = document.getElementById("badge");
+  var badgeText = document.getElementById("badgeText");
+  var items = document.querySelectorAll(".nav-item");
+  var sidebar = document.getElementById("sidebar");
+  var baseUrl = iframe.getAttribute("src");
+  var adaTautan = /^https?:\/\//.test(baseUrl);
+
+  document.getElementById("tglPembaruan").textContent = TANGGAL_PEMBARUAN;
+
+  if (!adaTautan) {
+    report.classList.add("no-url");
+    badge.classList.add("warn");
+    badgeText.textContent = "Tautan belum dipasang";
+  } else {
+    iframe.addEventListener("load", function () {
+      badge.className = "badge ok";
+      badgeText.textContent = "Terhubung";
+    });
+  }
+
+  /* Laporan berukuran 1920 x 1080 (16:9). Lebar kotak dibuat sebesar mungkin tanpa melewati
+     tinggi layar, lalu tinggi iframe = tinggi laporan + bilah Power BI. */
+  var semuaKode = KODE_HALAMAN.every(function (k) { return k; });
+  var box = document.getElementById("frameFull");
+  function aturUkuran() {
+    var full = document.fullscreenElement === box;
+    var gaya = getComputedStyle(box);
+    var lebarTersedia = box.clientWidth - parseFloat(gaya.paddingLeft) - parseFloat(gaya.paddingRight);
+    var bilah = TINGGI_BILAH_PBI;
+    /* Biasa: laporan selebar kotak. Layar penuh: laporan dimuat utuh di layar. */
+    var lebar = full
+      ? Math.min(lebarTersedia, (window.innerHeight - (semuaKode ? 0 : bilah)) * 16 / 9)
+      : lebarTersedia;
+    lebar = Math.max(lebar, 280);
+    var tinggiLaporan = Math.round(lebar * 9 / 16);
+    report.style.width = Math.round(lebar) + "px";
+    report.style.height = (tinggiLaporan + (semuaKode ? 0 : bilah)) + "px";
+    iframe.style.height = (tinggiLaporan + bilah) + "px";
+  }
+  /* Saat pertama dibuka, langsung arahkan ke halaman Ringkasan */
+  function urlHalaman(i) {
+    return baseUrl + (baseUrl.indexOf("?") === -1 ? "?" : "&") + "pageName=" + encodeURIComponent(KODE_HALAMAN[i]);
+  }
+  if (adaTautan && semuaKode) iframe.src = urlHalaman(0);
+
+  window.addEventListener("resize", aturUkuran);
+  document.addEventListener("fullscreenchange", aturUkuran);
+  aturUkuran();
+
+  function setJudul(crumb, judul) {
+    document.getElementById("crumbs").innerHTML = crumb + " / <span>" + judul + "</span>";
+    document.getElementById("pageTitle").textContent = judul;
+    document.title = judul + " · Dashboard Pemantauan Keamanan Informasi";
+  }
+
+  function aktifkan(el) {
+    items.forEach(function (n) { n.classList.toggle("active", n === el); });
+    sidebar.classList.remove("open");
+  }
+
+  items.forEach(function (el) {
+    el.addEventListener("click", function () {
+      aktifkan(el);
+      if (el.dataset.view === "panduan") {
+        document.getElementById("dash").classList.add("hide");
+        document.getElementById("guide").classList.add("show");
+        setJudul("Lainnya", "Panduan penggunaan");
+        return;
+      }
+      var i = Number(el.dataset.page);
+      document.getElementById("dash").classList.remove("hide");
+      document.getElementById("guide").classList.remove("show");
+      setJudul("Dashboard", NAMA[i]);
+      if (adaTautan && KODE_HALAMAN[i]) {
+        iframe.src = urlHalaman(i);
+      }
+    });
+  });
+
+  document.getElementById("btnFull").addEventListener("click", function () {
+    var el = document.getElementById("frameFull");
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (el.requestFullscreen) el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  });
+
+  document.getElementById("btnReload").addEventListener("click", function () {
+    if (adaTautan) iframe.src = iframe.src;
+  });
+
+  document.getElementById("menuBtn").addEventListener("click", function () {
+    sidebar.classList.toggle("open");
+  });
+</script>
+</body>
+</html>

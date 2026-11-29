@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dashboard Pemantauan Keamanan Informasi</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231F4E79' d='M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z'/%3E%3C/svg%3E">
+  <script>
+    try { if (sessionStorage.getItem("masukDashboard") === "1") document.documentElement.classList.add("sudah-masuk"); } catch (e) {}
+  </script>
   <style>
     :root {
       --bg: #F3F5F7;
@@ -115,6 +118,28 @@
     .guide td { color: var(--text-2); }
     .guide .panel + .panel { margin-top: 16px; }
 
+    /* ---------- Halaman masuk ---------- */
+    .login { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; background: var(--bg); }
+    .sudah-masuk .login { display: none; }
+    .login-card { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 28px 28px 24px; }
+    .login-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .login-brand b { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; }
+    .login-brand small { display: block; font-size: 12px; color: var(--text-3); }
+    .login h1 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+    .login p.sub { margin: 0 0 20px; color: var(--text-2); font-size: 13px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--text); }
+    .field-input { position: relative; }
+    .field input { width: 100%; height: 38px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 6px; font: inherit; color: var(--text); background: var(--surface); }
+    .field input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .field .lihat { position: absolute; right: 4px; top: 4px; height: 30px; padding: 0 8px; border: 0; border-radius: 4px; background: none; color: var(--text-2); font-size: 12px; cursor: pointer; }
+    .field .lihat:hover { background: var(--bg); }
+    .login-error { display: none; margin: 0 0 14px; padding: 8px 10px; border-radius: 6px; background: #FDECEC; color: #A61B1B; font-size: 13px; }
+    .login-error.show { display: block; }
+    .btn-primary { width: 100%; height: 38px; border: 0; border-radius: 6px; background: var(--primary); color: #fff; font-weight: 600; cursor: pointer; }
+    .btn-primary:hover { background: #183F63; }
+    .login-foot { margin: 16px 0 0; font-size: 12px; color: var(--text-3); text-align: center; }
+
     footer { padding: 0 24px 20px; font-size: 12px; color: var(--text-3); }
 
     /* ---------- Layar kecil ---------- */
@@ -130,6 +155,34 @@
   </style>
 </head>
 <body>
+<!-- ===================== HALAMAN MASUK ===================== -->
+<div class="login" id="login">
+  <form class="login-card" id="formMasuk" autocomplete="on" novalidate>
+    <div class="login-brand">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg>
+      </span>
+      <span><b>Pemantauan Keamanan</b><small>Panel admin</small></span>
+    </div>
+    <h1>Masuk</h1>
+    <p class="sub">Masukkan nama pengguna dan kata sandi untuk membuka dashboard.</p>
+    <p class="login-error" id="pesanGalat" role="alert">Nama pengguna atau kata sandi salah.</p>
+    <div class="field">
+      <label for="inPengguna">Nama pengguna</label>
+      <input id="inPengguna" name="username" type="text" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label for="inSandi">Kata sandi</label>
+      <div class="field-input">
+        <input id="inSandi" name="password" type="password" autocomplete="current-password" required>
+        <button class="lihat" id="btnLihat" type="button">Lihat</button>
+      </div>
+    </div>
+    <button class="btn-primary" type="submit">Masuk</button>
+    <p class="login-foot">Dashboard Pemantauan Keamanan Informasi</p>
+  </form>
+</div>
+
 <div class="app">
 
   <!-- ===================== SIDEBAR ===================== -->
@@ -138,7 +191,7 @@
       <span class="brand-logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg>
       </span>
-      <span><b>Pemantauan Keamanan</b>
+      <span><b>Pemantauan Keamanan</b></span>
     </div>
 
     <nav class="nav">
@@ -198,6 +251,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
           <span class="lbl">Layar penuh</span>
         </button>
+        <button class="btn" id="btnKeluar" type="button" title="Keluar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          <span class="lbl">Keluar</span>
+        </button>
       </div>
     </header>
 
@@ -213,17 +270,17 @@
             <div class="report" id="report">
               <!--
                 SATU-SATUNYA YANG WAJIB DIGANTI:
-                isi src dengan tautan dari Power BI Service
+                isi data-src dengan tautan dari Power BI Service
                 (File > Embed report > Publish to web (public) > salin tautannya, bukan kode HTML-nya).
               -->
               <iframe id="dashboard"
                       title="Dashboard Pemantauan Keamanan Informasi"
-                      src="https://app.powerbi.com/view?r=eyJrIjoiM2U4YmE5NWYtYWY3My00ODZjLWJiMzQtMTk2ZGVhZDg5OTBlIiwidCI6ImQzOTk1MmMzLTYzYzItNGY4NC04YzlkLTEzZWU2MGUyMDQ0YSJ9"
+                      data-src="https://app.powerbi.com/view?r=eyJrIjoiM2U4YmE5NWYtYWY3My00ODZjLWJiMzQtMTk2ZGVhZDg5OTBlIiwidCI6ImQzOTk1MmMzLTYzYzItNGY4NC04YzlkLTEzZWU2MGUyMDQ0YSJ9"
                       allowfullscreen="true"></iframe>
               <div class="state">
                 <div>
                   <b>Tautan dashboard belum dipasang</b>
-                  Ganti <code>TEMPEL_TAUTAN_PUBLISH_TO_WEB_DI_SINI</code> di berkas ini<br>
+                  Isi atribut <code>data-src</code> pada iframe di berkas ini<br>
                   dengan tautan <i>Publish to web</i> dari Power BI Service.
                 </div>
               </div>
@@ -269,13 +326,18 @@
                     Bila dibiarkan kosong, pindah halaman tetap bisa lewat tab di bawah dashboard.
      TANGGAL_PEMBARUAN : tanggal terakhir data disegarkan, ditampilkan di sisi kiri bawah. */
   var KODE_HALAMAN = ["2b3179b06395798a11cd", "fef3fe842070b039d8c0", "4c89e241c25093b3b9d5", "59b7228c740c08ed5089"];
-  var TANGGAL_PEMBARUAN = "20 November 2026";
+  var TANGGAL_PEMBARUAN = "29 November 2026";
 
   /* TINGGI_BILAH_PBI : tinggi bilah bawaan Power BI di bawah laporan (zoom + "1 of 4"), dalam piksel.
                         Bila keempat KODE_HALAMAN sudah diisi, bilah ini disembunyikan dan
                         perpindahan halaman sepenuhnya lewat menu kiri. Bila masih tampak
                         sisa bilah, besarkan angkanya; bila bagian bawah laporan terpotong, kecilkan. */
   var TINGGI_BILAH_PBI = 76;
+
+  /* AKUN : nama pengguna dan kata sandi untuk halaman masuk.
+            Catatan: pemeriksaan dilakukan di browser, jadi ini hanya gerbang tampilan,
+            bukan pengamanan data (tautan Publish to web tetap bersifat publik). */
+  var AKUN = { pengguna: "admin", sandi: "admin" };
   /* ====================================================== */
 
   var NAMA = ["Ringkasan", "Keamanan Jaringan", "Keamanan Berkas PDF", "Performa Model"];
@@ -285,7 +347,7 @@
   var badgeText = document.getElementById("badgeText");
   var items = document.querySelectorAll(".nav-item");
   var sidebar = document.getElementById("sidebar");
-  var baseUrl = iframe.getAttribute("src");
+  var baseUrl = iframe.getAttribute("data-src") || "";
   var adaTautan = /^https?:\/\//.test(baseUrl);
 
   document.getElementById("tglPembaruan").textContent = TANGGAL_PEMBARUAN;
@@ -324,7 +386,10 @@
   function urlHalaman(i) {
     return baseUrl + (baseUrl.indexOf("?") === -1 ? "?" : "&") + "pageName=" + encodeURIComponent(KODE_HALAMAN[i]);
   }
-  if (adaTautan && semuaKode) iframe.src = urlHalaman(0);
+  function bukaDashboard() {
+    if (adaTautan) iframe.src = semuaKode ? urlHalaman(0) : baseUrl;
+    aturUkuran();
+  }
 
   window.addEventListener("resize", aturUkuran);
   document.addEventListener("fullscreenchange", aturUkuran);
@@ -374,6 +439,56 @@
   document.getElementById("menuBtn").addEventListener("click", function () {
     sidebar.classList.toggle("open");
   });
+
+  /* ---------- Masuk dan keluar ---------- */
+  var root = document.documentElement;
+  var inPengguna = document.getElementById("inPengguna");
+  var inSandi = document.getElementById("inSandi");
+  var pesanGalat = document.getElementById("pesanGalat");
+
+  function simpanSesi(nilai) {
+    try { if (nilai) sessionStorage.setItem("masukDashboard", "1"); else sessionStorage.removeItem("masukDashboard"); } catch (e) {}
+  }
+
+  document.getElementById("formMasuk").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (inPengguna.value.trim() === AKUN.pengguna && inSandi.value === AKUN.sandi) {
+      pesanGalat.classList.remove("show");
+      simpanSesi(true);
+      root.classList.add("sudah-masuk");
+      inSandi.value = "";
+      bukaDashboard();
+    } else {
+      pesanGalat.classList.add("show");
+      inSandi.value = "";
+      inSandi.focus();
+    }
+  });
+
+  document.getElementById("btnLihat").addEventListener("click", function () {
+    var tampil = inSandi.type === "password";
+    inSandi.type = tampil ? "text" : "password";
+    this.textContent = tampil ? "Sembunyikan" : "Lihat";
+  });
+
+  document.getElementById("btnKeluar").addEventListener("click", function () {
+    simpanSesi(false);
+    if (document.fullscreenElement) document.exitFullscreen();
+    iframe.removeAttribute("src");
+    badge.className = "badge";
+    badgeText.textContent = "Memuat…";
+    aktifkan(items[0]);
+    document.getElementById("dash").classList.remove("hide");
+    document.getElementById("guide").classList.remove("show");
+    setJudul("Dashboard", NAMA[0]);
+    root.classList.remove("sudah-masuk");
+    pesanGalat.classList.remove("show");
+    inPengguna.value = "";
+    inPengguna.focus();
+  });
+
+  if (root.classList.contains("sudah-masuk")) bukaDashboard();
+  else inPengguna.focus();
 </script>
 </body>
 </html>

@@ -118,6 +118,59 @@
     .guide td { color: var(--text-2); }
     .guide .panel + .panel { margin-top: 16px; }
 
+    /* ---------- Unggah data ---------- */
+    .unggah { display: none; max-width: 1040px; }
+    .unggah.show { display: block; }
+    .unggah .panel { padding: 20px 24px; }
+    .unggah .panel + .panel, .unggah .u-grid + .panel, .unggah .panel + .u-grid { margin-top: 16px; }
+    .unggah h2 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+    .unggah p.sub { margin: 0 0 16px; color: var(--text-2); }
+    .u-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .u-head h2 { margin: 0; }
+    .u-head .btn { margin-left: auto; }
+    .u-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
+    .u-kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .u-kpi div { border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; }
+    .u-kpi small { display: block; font-size: 12px; color: var(--text-3); }
+    .u-kpi b { font-size: 20px; font-weight: 600; }
+    .u-muted { margin: 10px 0 0; font-size: 12px; color: var(--text-3); }
+    .u-note { margin: 0; padding: 10px 12px; border-radius: 6px; background: #FFF6E5; border: 1px solid #F1D9A6; color: #6B4E16; font-size: 13px; }
+    .u-note code, .unggah code { font-size: 12px; background: var(--bg); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; }
+    .u-drop { display: block; border: 2px dashed var(--border-strong); border-radius: 8px; padding: 28px; text-align: center; background: var(--bg); cursor: pointer; color: var(--text-2); }
+    .u-drop:hover, .u-drop.over { border-color: var(--primary); background: var(--primary-soft); }
+    .u-drop b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+    .u-drop input { display: none; }
+    .u-nama { margin-top: 10px; font-weight: 600; color: var(--primary); min-height: 21px; }
+    .u-aksi { margin-top: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .u-kirim { height: 38px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--primary); color: #fff; font-weight: 600; cursor: pointer; }
+    .u-kirim:hover { background: #183F63; }
+    .u-kirim:disabled { background: #8FA6BC; cursor: not-allowed; }
+    .u-proses { display: none; align-items: center; gap: 8px; color: var(--text-2); font-size: 13px; }
+    .u-proses.show { display: inline-flex; }
+    .u-putar { width: 16px; height: 16px; border: 2px solid var(--border-strong); border-top-color: var(--primary); border-radius: 50%; animation: putar .8s linear infinite; }
+    @keyframes putar { to { transform: rotate(360deg); } }
+    .u-steps { margin: 0; padding-left: 20px; color: var(--text-2); font-size: 13px; }
+    .u-steps li { margin-bottom: 6px; }
+    .u-steps b { color: var(--text); }
+    .unggah table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .unggah th, .unggah td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--border); vertical-align: top; }
+    .unggah th { color: var(--text-3); font-weight: 600; font-size: 12px; border-top: 0; }
+    .unggah td.n, .unggah th.n { text-align: right; }
+    .st { font-weight: 600; }
+    .st.LOLOS, .st.BERHASIL, .st.ADA { color: #1B7F3B; }
+    .st.GAGAL, .st.DITOLAK, .st.DIBATALKAN, .st.TIDAK { color: #C62828; }
+    .unggah tr.GAGAL td, .unggah tr.TIDAK td { background: #FDECEC; }
+    .u-banner { border-radius: 8px; padding: 16px 20px; border: 1px solid; }
+    .u-banner .judul { display: block; font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+    .u-banner.ok { background: #E7F4EC; border-color: #B9DFC7; color: #14532D; }
+    .u-banner.bad { background: #FDECEC; border-color: #F3C1C1; color: #7F1D1D; }
+    .unggah details summary { cursor: pointer; color: var(--primary); font-weight: 600; font-size: 13px; }
+    .unggah pre { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-size: 12px; overflow: auto; max-height: 260px; }
+    .u-hasil { display: none; margin-top: 16px; }
+    .u-hasil.show { display: block; }
+    .u-hasil > * + * { margin-top: 16px; }
+    @media (max-width: 900px) { .u-grid { grid-template-columns: 1fr; } .u-kpi { grid-template-columns: 1fr 1fr; } }
+
     /* ---------- Halaman masuk ---------- */
     .login { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; background: var(--bg); }
     .sudah-masuk .login { display: none; }
@@ -220,6 +273,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg>
           Panduan penggunaan
         </button>
+        <button class="nav-item" data-view="unggah" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          Unggah data
+        </button>
       </div>
     </nav>
 
@@ -307,8 +364,56 @@
             <tr><th>Memfilter data</th><td>Gunakan <i>slicer</i> di kanan atas tiap halaman. Klik batang, irisan, atau baris tabel untuk memfilter visual lain; klik sekali lagi untuk membatalkan.</td></tr>
             <tr><th>Pindah halaman</th><td>Pilih halaman pada menu di sisi kiri.</td></tr>
             <tr><th>Memperbesar</th><td>Tombol <b>Layar penuh</b> menampilkan dashboard di seluruh layar. Tekan Esc untuk kembali.</td></tr>
-            <tr><th>Pembaruan data</th><td>Data dimuat dalam mode <i>Import</i>. Angka berubah setelah laporan disegarkan dan dipublikasikan ulang.</td></tr>
+            <tr><th>Pembaruan data</th><td>Pilih menu <b>Unggah data</b>, lalu unggah satu berkas ZIP berisi luaran model. Sistem menjalankan ETL, pemeriksaan kualitas data, dan pemuatan ke data mart secara otomatis. Karena data dimuat dalam mode <i>Import</i>, angka di dashboard berubah setelah laporan disegarkan (<i>Refresh</i>) dan dipublikasikan ulang (<i>Publish</i>).</td></tr>
           </table>
+        </div>
+      </section>
+
+      <!-- Tampilan unggah data -->
+      <section class="unggah" id="unggah">
+        <div class="panel">
+          <div class="u-head">
+            <h2>Data mart saat ini</h2>
+            <span class="badge" id="uBadge"><i></i><span id="uBadgeText">Memeriksa layanan…</span></span>
+            <button class="btn" id="uCek" type="button">Periksa ulang</button>
+          </div>
+          <div id="uRingkasan"></div>
+        </div>
+
+        <div class="u-grid">
+          <div class="panel">
+            <h2>Unggah data baru</h2>
+            <p class="sub">Unggah satu berkas ZIP berisi luaran model. Data diproses dan dimuat ke data mart secara otomatis.</p>
+            <form id="uForm">
+              <label class="u-drop" id="uDrop">
+                <input type="file" id="uBerkas" accept=".zip">
+                <b>Klik untuk memilih berkas ZIP</b>
+                atau seret berkas ke kotak ini
+                <div class="u-nama" id="uNama"></div>
+              </label>
+              <div class="u-aksi">
+                <button class="u-kirim" id="uKirim" type="submit" disabled>Unggah dan proses</button>
+                <span class="u-proses" id="uProses"><span class="u-putar"></span><span id="uProsesTeks">Sedang memproses…</span></span>
+              </div>
+            </form>
+          </div>
+          <div class="panel">
+            <h2>Tahapan proses</h2>
+            <ol class="u-steps">
+              <li><b>Cek kelengkapan</b> 9 berkas CSV dan model_information.json.</li>
+              <li><b>Extract</b> dan pemeriksaan kualitas data titik 1.</li>
+              <li><b>Transform</b> menjadi tabel dimensi, fakta, dan referensi.</li>
+              <li><b>Load</b> ke SQL Server dalam satu transaksi, lalu pemeriksaan titik 2. Bila gagal, seluruh perubahan dibatalkan.</li>
+              <li>Admin menekan <b>Refresh</b> dan <b>Publish</b> di Power BI agar dashboard diperbarui.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="u-hasil" id="uHasil"></div>
+
+        <div class="panel" id="uRiwayatPanel" style="display:none">
+          <h2 style="margin-bottom:8px">Riwayat unggahan terakhir</h2>
+          <div id="uRiwayat"></div>
         </div>
       </section>
     </main>
@@ -327,6 +432,8 @@
      TANGGAL_PEMBARUAN : tanggal terakhir data disegarkan, ditampilkan di sisi kiri bawah. */
   var KODE_HALAMAN = ["2b3179b06395798a11cd", "fef3fe842070b039d8c0", "4c89e241c25093b3b9d5", "59b7228c740c08ed5089"];
   var TANGGAL_PEMBARUAN = "29 November 2026";
+  /* LAYANAN_UNGGAH : alamat layanan unggah data yang berjalan di laptop admin (jalankan.bat). */
+  var LAYANAN_UNGGAH = "http://localhost:5000";
 
   /* TINGGI_BILAH_PBI : tinggi bilah bawaan Power BI di bawah laporan (zoom + "1 of 4"), dalam piksel.
                         Bila keempat KODE_HALAMAN sudah diisi, bilah ini disembunyikan dan
@@ -401,6 +508,12 @@
     document.title = judul + " · Dashboard Pemantauan Keamanan Informasi";
   }
 
+  function tampilkan(view) {
+    document.getElementById("dash").classList.toggle("hide", view !== "dash");
+    document.getElementById("guide").classList.toggle("show", view === "panduan");
+    document.getElementById("unggah").classList.toggle("show", view === "unggah");
+  }
+
   function aktifkan(el) {
     items.forEach(function (n) { n.classList.toggle("active", n === el); });
     sidebar.classList.remove("open");
@@ -409,15 +522,10 @@
   items.forEach(function (el) {
     el.addEventListener("click", function () {
       aktifkan(el);
-      if (el.dataset.view === "panduan") {
-        document.getElementById("dash").classList.add("hide");
-        document.getElementById("guide").classList.add("show");
-        setJudul("Lainnya", "Panduan penggunaan");
-        return;
-      }
+      tampilkan(el.dataset.view || "dash");
+      if (el.dataset.view === "panduan") { setJudul("Lainnya", "Panduan penggunaan"); return; }
+      if (el.dataset.view === "unggah") { setJudul("Lainnya", "Unggah data"); cekLayanan(); return; }
       var i = Number(el.dataset.page);
-      document.getElementById("dash").classList.remove("hide");
-      document.getElementById("guide").classList.remove("show");
       setJudul("Dashboard", NAMA[i]);
       if (adaTautan && KODE_HALAMAN[i]) {
         iframe.src = urlHalaman(i);
@@ -478,13 +586,165 @@
     badge.className = "badge";
     badgeText.textContent = "Memuat…";
     aktifkan(items[0]);
-    document.getElementById("dash").classList.remove("hide");
-    document.getElementById("guide").classList.remove("show");
+    tampilkan("dash");
     setJudul("Dashboard", NAMA[0]);
     root.classList.remove("sudah-masuk");
     pesanGalat.classList.remove("show");
     inPengguna.value = "";
     inPengguna.focus();
+  });
+
+  /* ---------- Unggah data ---------- */
+  var uBadge = document.getElementById("uBadge"), uBadgeText = document.getElementById("uBadgeText");
+  var uRingkasan = document.getElementById("uRingkasan"), uHasil = document.getElementById("uHasil");
+  var uBerkas = document.getElementById("uBerkas"), uNama = document.getElementById("uNama");
+  var uKirim = document.getElementById("uKirim"), uProses = document.getElementById("uProses");
+  var uDrop = document.getElementById("uDrop");
+  var layananAktif = false;
+
+  function esc(v) {
+    return String(v === null || v === undefined ? "-" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function angka(v) {
+    if (v === null || v === undefined) return "-";
+    if (typeof v === "number") return Number.isInteger(v) ? v.toLocaleString("en-US") : v.toFixed(4);
+    return esc(v);
+  }
+  function aturTombol() { uKirim.disabled = !(layananAktif && uBerkas.files && uBerkas.files[0]); }
+
+  function tampilRingkasan(r, server, database) {
+    uRingkasan.innerHTML =
+      '<div class="u-kpi">' +
+      '<div><small>Total Kejadian</small><b>' + angka(r.total) + '</b></div>' +
+      '<div><small>Kejadian Jaringan</small><b>' + angka(r.jaringan) + '</b></div>' +
+      '<div><small>Berkas PDF</small><b>' + angka(r.pdf) + '</b></div>' +
+      '<div><small>Rata-rata Nilai Keyakinan</small><b>' + angka(r.rata_keyakinan) + '</b></div></div>' +
+      '<p class="u-muted">Server <code>' + esc(server) + '</code>, database <code>' + esc(database) + '</code>' +
+      (r.tanggal_awal ? '. Periode data jaringan ' + esc(r.tanggal_awal) + ' s.d. ' + esc(r.tanggal_akhir) + '.' : '.') + '</p>';
+  }
+
+  function tampilRiwayat(daftar) {
+    var panel = document.getElementById("uRiwayatPanel");
+    if (!daftar || !daftar.length) { panel.style.display = "none"; return; }
+    panel.style.display = "";
+    document.getElementById("uRiwayat").innerHTML = '<table><tr><th>Waktu</th><th>Berkas</th><th>Status</th><th>Keterangan</th></tr>' +
+      daftar.map(function (r) {
+        return '<tr><td>' + esc(r.waktu) + '</td><td>' + esc(r.berkas) + '</td><td class="st ' + esc(r.status) + '">' +
+          esc(r.status) + '</td><td>' + esc(r.keterangan) + '</td></tr>';
+      }).join("") + '</table>';
+  }
+
+  function cekLayanan() {
+    uBadge.className = "badge"; uBadgeText.textContent = "Memeriksa layanan…";
+    fetch(LAYANAN_UNGGAH + "/api/status", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        layananAktif = true;
+        if (d.terhubung) {
+          uBadge.className = "badge ok"; uBadgeText.textContent = "Terhubung ke data mart";
+          tampilRingkasan(d.ringkasan, d.server, d.database);
+        } else {
+          uBadge.className = "badge warn"; uBadgeText.textContent = "SQL Server tidak terhubung";
+          uRingkasan.innerHTML = '<p class="u-note">Layanan unggah aktif, tetapi belum dapat terhubung ke SQL Server <code>' +
+            esc(d.server) + '</code>. Pastikan SQL Server menyala.<br><span class="u-muted">' + esc(d.galat) + '</span></p>';
+        }
+        tampilRiwayat(d.riwayat);
+        aturTombol();
+      })
+      .catch(function () {
+        layananAktif = false;
+        uBadge.className = "badge warn"; uBadgeText.textContent = "Layanan unggah tidak aktif";
+        uRingkasan.innerHTML = '<p class="u-note">Layanan unggah data belum menyala. Fitur ini dijalankan dari laptop admin ' +
+          'tempat SQL Server berada: klik dua kali <code>jalankan.bat</code> pada folder <code>unggah_data</code>, ' +
+          'lalu tekan <b>Periksa ulang</b>. Bila browser meminta izin mengakses perangkat di jaringan lokal, pilih <b>Izinkan</b>.</p>';
+        tampilRiwayat([]);
+        aturTombol();
+      });
+  }
+
+  function tabelTitik1(laporan) {
+    if (!laporan || !laporan.length) return "";
+    var gagal = laporan.filter(function (r) { return r.status === "GAGAL"; }).length;
+    var tabel = '<table><tr><th>Pemeriksaan</th><th>Objek</th><th>Hasil</th><th>Status</th></tr>' +
+      laporan.map(function (r) {
+        return '<tr class="' + esc(r.status) + '"><td>' + esc(r.pemeriksaan) + '</td><td>' + esc(r.objek) + '</td><td>' +
+          esc(r.hasil) + '</td><td class="st ' + esc(r.status) + '">' + esc(r.status) + '</td></tr>';
+      }).join("") + '</table>';
+    return '<div class="panel"><h2 style="margin-bottom:8px">Pemeriksaan kualitas data titik 1 (sebelum pemuatan) ' +
+      '<span class="u-muted">' + (laporan.length - gagal) + ' lolos, ' + gagal + ' gagal</span></h2>' +
+      (gagal ? tabel : '<details><summary>Lihat rincian ' + laporan.length + ' butir pemeriksaan</summary>' + tabel + '</details>') + '</div>';
+  }
+
+  function tampilHasil(d) {
+    var h = '<div class="u-banner ' + (d.berhasil ? 'ok' : 'bad') + '"><span class="judul">' +
+      (d.berhasil ? 'Data berhasil diperbarui' : 'Data tidak dimuat') + '</span>' + esc(d.pesan) +
+      (d.berhasil ? ' Langkah berikutnya: buka Power BI Desktop, tekan <b>Refresh</b>, lalu <b>Publish</b>.' : '') +
+      '<div class="u-muted" style="color:inherit;opacity:.8">Berkas: ' + esc(d.nama) + '</div></div>';
+
+    if (d.sebelum && d.sesudah) {
+      var baris = [["Total Kejadian Terpantau", "total"], ["Kejadian Jaringan", "jaringan"], ["Berkas PDF Dianalisis", "pdf"],
+                   ["Kejadian Berbahaya", "berbahaya"], ["Kejadian Wajar", "wajar"], ["Rata-rata Nilai Keyakinan", "rata_keyakinan"]];
+      h += '<div class="panel"><h2 style="margin-bottom:8px">Perubahan isi data mart</h2><table><tr><th>Indikator</th><th class="n">Sebelum</th><th class="n">Sesudah</th></tr>' +
+        baris.map(function (b) {
+          return '<tr><td>' + b[0] + '</td><td class="n">' + angka(d.sebelum[b[1]]) + '</td><td class="n"><b>' + angka(d.sesudah[b[1]]) + '</b></td></tr>';
+        }).join("") +
+        '<tr><td>Periode data jaringan</td><td class="n">' + esc(d.sebelum.tanggal_awal) + ' s.d. ' + esc(d.sebelum.tanggal_akhir) +
+        '</td><td class="n"><b>' + esc(d.sesudah.tanggal_awal) + ' s.d. ' + esc(d.sesudah.tanggal_akhir) + '</b></td></tr></table></div>';
+    }
+
+    if (d.kurang && d.kurang.length) {
+      h += '<div class="panel"><h2 style="margin-bottom:8px">Kelengkapan berkas</h2><table><tr><th>Berkas</th><th>Status</th></tr>' +
+        d.kurang.map(function (b) { return '<tr class="TIDAK"><td><code>' + esc(b) + '</code></td><td class="st TIDAK">TIDAK ADA</td></tr>'; }).join("") +
+        (d.ditemukan || []).map(function (b) { return '<tr><td><code>' + esc(b) + '</code></td><td class="st ADA">ADA</td></tr>'; }).join("") +
+        '</table></div>';
+    }
+
+    if (d.laporan_titik2 && d.laporan_titik2.length) {
+      h += '<div class="panel"><h2 style="margin-bottom:8px">Pemeriksaan kualitas data titik 2 (setelah pemuatan)</h2><table>' +
+        '<tr><th>Pemeriksaan</th><th>Objek</th><th class="n">Diharapkan</th><th class="n">Hasil</th><th>Status</th></tr>' +
+        d.laporan_titik2.map(function (r) {
+          return '<tr class="' + esc(r.status) + '"><td>' + esc(r.pemeriksaan) + '</td><td>' + esc(r.objek) + '</td><td class="n">' +
+            angka(r.diharapkan) + '</td><td class="n">' + angka(r.hasil) + '</td><td class="st ' + esc(r.status) + '">' + esc(r.status) + '</td></tr>';
+        }).join("") + '</table></div>';
+    }
+
+    h += tabelTitik1(d.laporan_titik1);
+    if (d.log) h += '<div class="panel"><details><summary>Catatan proses ETL</summary><pre>' + esc(d.log) + '</pre></details></div>';
+    uHasil.innerHTML = h;
+    uHasil.classList.add("show");
+    uHasil.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  uBerkas.addEventListener("change", function () { uNama.textContent = uBerkas.files[0] ? uBerkas.files[0].name : ""; aturTombol(); });
+  ["dragenter", "dragover"].forEach(function (e) { uDrop.addEventListener(e, function (ev) { ev.preventDefault(); uDrop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (e) { uDrop.addEventListener(e, function (ev) { ev.preventDefault(); uDrop.classList.remove("over"); }); });
+  uDrop.addEventListener("drop", function (ev) {
+    if (ev.dataTransfer.files.length) { uBerkas.files = ev.dataTransfer.files; uNama.textContent = uBerkas.files[0].name; aturTombol(); }
+  });
+  document.getElementById("uCek").addEventListener("click", cekLayanan);
+
+  document.getElementById("uForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!uBerkas.files[0]) return;
+    var data = new FormData();
+    data.append("berkas", uBerkas.files[0]);
+    uKirim.disabled = true;
+    uProses.classList.add("show");
+    uHasil.classList.remove("show");
+    fetch(LAYANAN_UNGGAH + "/api/unggah", { method: "POST", body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { tampilHasil(d); })
+      .catch(function (e) {
+        tampilHasil({ berhasil: false, nama: uBerkas.files[0].name,
+          pesan: "Tidak dapat menghubungi layanan unggah data (" + e.message + "). Pastikan jalankan.bat masih menyala." });
+      })
+      .then(function () {
+        uProses.classList.remove("show");
+        uBerkas.value = ""; uNama.textContent = "";
+        cekLayanan();
+      });
   });
 
   if (root.classList.contains("sudah-masuk")) bukaDashboard();

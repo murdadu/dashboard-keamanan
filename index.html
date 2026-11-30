@@ -103,7 +103,7 @@
     .state b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
     .state code { font-size: 12px; background: var(--bg); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; }
 
-    .frame-full:fullscreen { background: #EEF1F4; display: grid; place-items: center; padding: 0; }
+    .frame-full:fullscreen { background: #EEF1F4; display: block; padding: 0; overflow-y: auto; }
 
     /* ---------- Panduan ---------- */
     .guide { display: none; max-width: 860px; }
@@ -440,6 +440,11 @@
                         perpindahan halaman sepenuhnya lewat menu kiri. Bila masih tampak
                         sisa bilah, besarkan angkanya; bila bagian bawah laporan terpotong, kecilkan. */
   var TINGGI_BILAH_PBI = 76;
+  /* TINGGI_HALAMAN : tinggi kanvas tiap halaman laporan (Format > Canvas settings > Height), lebar 1920.
+     Urutan: Ringkasan, Keamanan Jaringan, Keamanan Berkas PDF, Performa Model. */
+  var LEBAR_KANVAS = 1920;
+  var TINGGI_HALAMAN = [1510, 1446, 1316, 1080];
+  var halamanAktif = 0;
 
   /* AKUN : nama pengguna dan kata sandi untuk halaman masuk.
             Catatan: pemeriksaan dilakukan di browser, jadi ini hanya gerbang tampilan,
@@ -479,12 +484,10 @@
     var gaya = getComputedStyle(box);
     var lebarTersedia = box.clientWidth - parseFloat(gaya.paddingLeft) - parseFloat(gaya.paddingRight);
     var bilah = TINGGI_BILAH_PBI;
-    /* Biasa: laporan selebar kotak. Layar penuh: laporan dimuat utuh di layar. */
-    var lebar = full
-      ? Math.min(lebarTersedia, (window.innerHeight - (semuaKode ? 0 : bilah)) * 16 / 9)
-      : lebarTersedia;
-    lebar = Math.max(lebar, 280);
-    var tinggiLaporan = Math.round(lebar * 9 / 16);
+    /* Laporan ditampilkan selebar kotak (Fit to width); tinggi mengikuti tinggi kanvas halaman aktif,
+       sehingga tidak tampak mengecil. Pada layar penuh, halaman yang panjang dapat digulir. */
+    var lebar = Math.max(lebarTersedia, 280);
+    var tinggiLaporan = Math.round(lebar * TINGGI_HALAMAN[halamanAktif] / LEBAR_KANVAS);
     report.style.width = Math.round(lebar) + "px";
     report.style.height = (tinggiLaporan + (semuaKode ? 0 : bilah)) + "px";
     iframe.style.height = (tinggiLaporan + bilah) + "px";
@@ -526,6 +529,8 @@
       if (el.dataset.view === "panduan") { setJudul("Lainnya", "Panduan penggunaan"); return; }
       if (el.dataset.view === "unggah") { setJudul("Lainnya", "Unggah data"); cekLayanan(); return; }
       var i = Number(el.dataset.page);
+      halamanAktif = i;
+      aturUkuran();
       setJudul("Dashboard", NAMA[i]);
       if (adaTautan && KODE_HALAMAN[i]) {
         iframe.src = urlHalaman(i);
@@ -587,6 +592,7 @@
     badgeText.textContent = "Memuat…";
     aktifkan(items[0]);
     tampilkan("dash");
+    halamanAktif = 0;
     setJudul("Dashboard", NAMA[0]);
     root.classList.remove("sudah-masuk");
     pesanGalat.classList.remove("show");
